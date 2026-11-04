@@ -9,7 +9,7 @@
     "dev": "vite",
     "build": "vite build",
     "test": "vitest",
-    "predeploy": "npm run build",
+    "predeploy": "npm run build && node scripts/prepare-pages.mjs",
     "deploy": "gh-pages -d dist",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
@@ -22,7 +22,8 @@
     "screenshots": "node scripts/screenshot.mjs"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.117.3",
+    "@supabase/server": "^1.9.2",
+    "@supabase/supabase-js": "^2.118.0",
     "flag-icons": "^7.5.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

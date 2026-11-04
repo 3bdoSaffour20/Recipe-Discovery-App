@@ -1,21 +1,18 @@
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
+import { existsSync, readFileSync } from 'node:fs'
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
 
-/**
- * `base` supports hosting the app in a subdirectory (GitHub Pages project
- * sites). The production build keeps `/Recipe-Discovery-App/`, but the dev
- * server serves from the root so `npm run dev` opens the plain
- * `http://localhost:5173/` — no sub-path to remember, and the Supabase OAuth
- * callback is the short `http://localhost:5173/auth/callback`.
- *
- * `server.open` makes Vite launch the default browser once, when the dev
- * server starts. It never re-opens on a hot reload, and nothing in the React
- * code opens a window.
- */
-export default defineConfig(({ mode }) => ({
+const cnamePath = new URL('./CNAME', import.meta.url)
+const customDomain = existsSync(cnamePath)
+  ? readFileSync(cnamePath, 'utf8').trim()
+  : ''
+const hasCustomDomain =
+  /^(?=.{1,253}$)(?:[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?\.)+[a-z]{2,63}$/i.test(
+    customDomain,
+  )
+
+export default defineConfig({
   plugins: [react()],
-  base: mode === 'production' ? '/Recipe-Discovery-App/' : '/',
-  server: {
-    open: true,
-  },
-}));
+  // Custom domains serve from /; the default Pages project URL includes the repository.
+  base: hasCustomDomain ? '/' : '/Recipe-Discovery-App/'
+})
