@@ -1,6 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/package",
   "name": "recipe-discovery",
+  "homepage": "https://3bdoSaffour20.github.io/Recipe-Discovery-App",
   "private": true,
   "version": "1.0.0",
   "type": "module",
