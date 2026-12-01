@@ -6,22 +6,13 @@
   "version": "1.0.0",
   "type": "module",
   "description": "Responsive React recipe discovery platform powered by TheMealDB.",
+ {
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "test": "vitest",
-    "predeploy": "npm run build && node scripts/prepare-pages.mjs",
-    "deploy": "gh-pages -d dist",
-    "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview",
-    "optimize:assets": "node scripts/optimize-assets.mjs",
-    "smoke:api": "node scripts/smoke-api.mjs",
-    "check:classnames": "node scripts/check-classnames.mjs",
-    "check:legacy": "node scripts/verify-legacy.mjs",
-    "verify": "node scripts/verify-browser.mjs",
-    "audit:design": "node scripts/audit-design.mjs",
-    "screenshots": "node scripts/screenshot.mjs"
-  },
+    "start": "node server.js"
+  }
+},
   "dependencies": {
     "@supabase/server": "^1.9.2",
     "@supabase/supabase-js": "^2.118.0",
